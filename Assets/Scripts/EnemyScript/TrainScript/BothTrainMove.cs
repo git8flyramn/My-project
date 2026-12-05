@@ -35,25 +35,29 @@ public class BothTrainMove : MonoBehaviour
         rb.AddForce(TrainDir * Initvelocity * MoveSpeed);
     }
 
-  
+
+
+    //電車が進行方向を変更する処理
     private void OnTriggerEnter(Collider other)
     {
-        //電車が方向を変更するポイントに到達したとき
-        //車両の進行方向を左右方向それぞれから前方方向に変更
-       
 
-        if (other.transform.root.CompareTag("ThirdTrain"))
+
+       // Debug.Log("当たった相手: " + other.name + " / ルート名: " + other.transform.root.name + " / ルートのタグ: " + other.transform.root.tag);
+
+        if (other.transform.root.CompareTag("train"))
         {
             TrainDir = Vector3.forward;
             transform.rotation = ForwardDir;
             RightArrow.GetComponent<ArrowFlashing>().StopBlinking();
+            Debug.Log("ThirdTrainが向きを変更しました");
         }
-        
+
         if (other.transform.root.CompareTag("SecondTrain"))
         {
             TrainDir = Vector3.forward;
             transform.rotation = ForwardDir;
             LeftArrow.GetComponent<ArrowFlashing>().StopBlinking();
+
         }
     }
 

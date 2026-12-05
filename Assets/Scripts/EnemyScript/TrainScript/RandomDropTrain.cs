@@ -8,10 +8,8 @@ using UnityEngine.Pool;
 public class RandomDropTrain : MonoBehaviour
 {
     [Header("生成する電車")]
-    public GameObject RightSideDropObject;
-    public GameObject LeftSideDropObject;
-    [SerializeField] ObjectPool.PoolType RightTrainType;
-    [SerializeField] ObjectPool.PoolType LeftTrainType;
+    [SerializeField] private ObjectPool.PoolType RightTrainType;
+    [SerializeField] private ObjectPool.PoolType LeftTrainType;
 
 
     public bool IsTrainStart = false;
@@ -32,11 +30,11 @@ public class RandomDropTrain : MonoBehaviour
     private float LeftSecondTrainGenerateTime = 0.0f;
 
     [Header("電車生成間隔時間")]
-    private float RightTrainFirstIntervalTime = 8.0f;
-    private float RightTrainSecondIntervalTime = 10.0f;
+    private float RightTrainFirstIntervalTime = 7.0f;
+    private float RightTrainSecondIntervalTime = 9.0f;
 
-    private float LeftTrainFirstIntervalTime = 8.0f;
-    private float LeftTrainSecondIntervalTime = 10.0f;
+    private float LeftTrainFirstIntervalTime = 7.0f;
+    private float LeftTrainSecondIntervalTime = 9.0f;
 
     [Header("電車の進行向き")]
     private Quaternion LeftTrainRotaion = Quaternion.Euler(0, 260, 0);
