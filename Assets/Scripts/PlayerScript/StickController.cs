@@ -94,7 +94,7 @@ public class StickController : MonoBehaviour
         SceneManager.LoadScene("Game Over");
     }
 
-    //カウントダウン後の同時開始関数
+    //カウントダウン後の同時スタート関数
     public void PlayerIsStartMove()
     {
         IsGameStart = true;
